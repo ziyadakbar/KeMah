@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set is_income = kind == 'income' %}
+{% block title %}Tambah {{ 'Pemasukan' if is_income else 'Pengeluaran' }} • KeMah{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <header class="form-topbar"><a href="{{ url_for('dashboard') }}">‹</a><div><b>Tambah Transaksi</b><small>Catat keuanganmu dengan mudah</small></div><span>⋮</span></header>
+  <main class="container form-content">
+    <div class="type-switch">
+      <a class="{{ 'selected-income' if is_income else '' }}" href="{{ url_for('transaction', kind='income') }}">＋ Pemasukan</a>
+      <a class="{{ 'selected-expense' if not is_income else '' }}" href="{{ url_for('transaction', kind='expense') }}">− Pengeluaran</a>
+    </div>
+    <form method="post" class="form-panel">
+      <label class="form-label">NOMINAL {{ 'PEMASUKAN' if is_income else 'PENGELUARAN' }}</label>
+      <div class="amount-input"><span>Rp</span><input name="amount" type="number" min="1" placeholder="0" required></div>
+      <small class="helper">Masukkan jumlah uang yang {{ 'diterima' if is_income else 'dikeluarkan' }}.</small>
+      <label class="form-label mt-4">WAKTU TRANSAKSI</label>
+      <input class="form-control" type="date" name="transaction_date" value="{{ today }}" required>
+      <label class="form-label mt-4">KATEGORI {{ 'PEMASUKAN' if is_income else 'PENGELUARAN' }}</label>
+      <select class="form-select" name="category" required>
+        {% if is_income %}
+          <option value="">Pilih kategori</option><option>Uang saku</option><option>Beasiswa</option><option>Gaji / Freelance</option><option>Hadiah</option><option>Lainnya</option>
+        {% else %}
+          <option value="">Pilih kategori</option><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Pendidikan</option><option>Hiburan</option><option>Lainnya</option>
+        {% endif %}
+      </select>
+      <label class="form-label mt-4">CATATAN</label>
+      <textarea class="form-control" name="note" rows="3" placeholder="Contoh: Uang saku mingguan..."></textarea>
+      <div class="form-actions"><a class="btn btn-light flex-fill" href="{{ url_for('dashboard') }}">Batal</a><button class="btn btn-green flex-fill">Simpan Transaksi</button></div>
+    </form>
+  </main>
+</div>
+{% endblock %}
