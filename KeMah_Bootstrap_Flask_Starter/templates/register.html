@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Daftar • KeMah{% endblock %}
+{% block content %}
+<main class="auth-wrap"><section class="auth-hero">
+  <div class="brand"><span class="brand-mark">↗</span><div><b>KeMah</b><small>Keuangan Mahasiswa</small></div></div>
+  <div class="hero-copy"><h1>Buat akun baru</h1><p>Mulai catat keuanganmu bersama KeMah.</p></div>
+  <div class="auth-card"><h2>Daftar akun</h2>
+    <form method="post">
+      <label class="form-label">NAMA LENGKAP</label><input class="form-control mb-3" name="name" placeholder="Nama kamu" required>
+      <label class="form-label">EMAIL</label><input class="form-control mb-3" type="email" name="email" placeholder="nama@email.com" required>
+      <label class="form-label">PASSWORD</label><input class="form-control mb-3" type="password" name="password" minlength="6" placeholder="Minimal 6 karakter" required>
+      <button class="btn btn-green w-100">Daftar</button>
+    </form>
+    <p class="text-center mt-3 mb-0 small">Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a></p>
+  </div>
+</section></main>
+{% endblock %}
